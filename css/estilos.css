@@ -7,7 +7,9 @@
   --texto: #2b2420;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -20,19 +22,24 @@ body {
 /* TODO G1 (parte 4): esta regla esconde el foco y deja sin guía a quien
    navega con teclado. Bórrala y agrega una regla :focus-visible con un
    outline visible (por ejemplo 3px solid). */
-*:focus { outline: none; }
+*:focus-visible {
+  outline: 3px solid #d97706;
+  outline-offset: 3px;
+}
 
 /* Enlace "Saltar al contenido": oculto hasta que recibe el foco */
 .saltar {
   position: absolute;
   left: 1rem;
   top: -3rem;
-  padding: .5rem 1rem;
+  padding: 0.5rem 1rem;
   background: var(--cafe-oscuro);
   color: #fff;
   z-index: 10;
 }
-.saltar:focus { top: 1rem; }
+.saltar:focus {
+  top: 1rem;
+}
 
 /* ----- Encabezado ----- */
 .encabezado {
@@ -47,7 +54,7 @@ body {
 .logo {
   display: flex;
   align-items: center;
-  gap: .5rem;
+  gap: 0.5rem;
   color: #fff;
   font-weight: 700;
   font-size: 1.25rem;
@@ -56,14 +63,19 @@ body {
 .menu {
   display: flex;
   flex-wrap: wrap;
-  gap: .5rem 1.25rem;
+  gap: 0.5rem 1.25rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.menu a { color: #fff; text-decoration: none; }
+.menu a {
+  color: #fff;
+  text-decoration: none;
+}
 .menu a:hover,
-.menu a[aria-current="page"] { text-decoration: underline; }
+.menu a[aria-current="page"] {
+  text-decoration: underline;
+}
 
 /* ----- Portada ----- */
 .hero {
@@ -74,15 +86,15 @@ body {
 }
 .hero h1,
 .titulo-grande {
-  margin: 0 0 .5rem;
+  margin: 0 0 0.5rem;
   font-size: clamp(2rem, 6vw, 3.5rem);
   font-weight: 800;
 }
 .boton {
   display: inline-block;
-  padding: .75rem 1.5rem;
+  padding: 0.75rem 1.5rem;
   border: 0;
-  border-radius: .5rem;
+  border-radius: 0.5rem;
   background: var(--crema);
   color: var(--cafe-oscuro);
   font: inherit;
@@ -114,12 +126,20 @@ body {
 .producto {
   padding: 1rem;
   border: 1px solid #e6dccf;
-  border-radius: .75rem;
+  border-radius: 0.75rem;
   background: #fff;
 }
-.producto img { width: 100%; height: auto; border-radius: .5rem; }
+.producto img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
 .producto h3,
-.nombre { font-size: 1.2rem; font-weight: 700; margin: .75rem 0 .25rem; }
+.nombre {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0.75rem 0 0.25rem;
+}
 
 /* TODO G2 (parte 4): este color tiene un contraste de 2.7:1 sobre blanco.
    WCAG AA pide 4.5:1. Cámbialo por uno más oscuro (por ejemplo var(--cafe)). */
@@ -129,26 +149,43 @@ body {
 }
 
 /* ----- Historia ----- */
-.figura { margin: 0 0 1rem; }
-.figura img { width: 100%; height: auto; border-radius: .75rem; }
-.figura figcaption { font-size: .9rem; color: #5c534d; margin-top: .5rem; }
+.figura {
+  margin: 0 0 1rem;
+}
+.figura img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+.figura figcaption {
+  font-size: 0.9rem;
+  color: #5c534d;
+  margin-top: 0.5rem;
+}
 
 /* ----- Suscripción ----- */
 .formulario {
   display: flex;
   flex-wrap: wrap;
-  gap: .75rem;
+  gap: 0.75rem;
   align-items: flex-end;
 }
-.formulario label { display: block; font-weight: 600; margin-bottom: .25rem; }
+.formulario label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
 .formulario input {
-  padding: .7rem 1rem;
+  padding: 0.7rem 1rem;
   min-width: 260px;
   border: 2px solid #8a7a6d;
-  border-radius: .5rem;
+  border-radius: 0.5rem;
   font: inherit;
 }
-.formulario .boton { background: var(--cafe); color: #fff; }
+.formulario .boton {
+  background: var(--cafe);
+  color: #fff;
+}
 
 /* ----- Pie ----- */
 .pie {
@@ -160,10 +197,27 @@ body {
   color: #fff;
 }
 .pie h2,
-.pie-titulo { font-size: 1.1rem; font-weight: 700; margin: 0 0 .5rem; }
-.pie address { font-style: normal; }
-.pie a { color: #fff; }
-.pie table { border-collapse: collapse; }
-.pie caption { text-align: left; font-weight: 700; margin-bottom: .5rem; }
+.pie-titulo {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+.pie address {
+  font-style: normal;
+}
+.pie a {
+  color: #fff;
+}
+.pie table {
+  border-collapse: collapse;
+}
+.pie caption {
+  text-align: left;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
 .pie th,
-.pie td { text-align: left; padding: .25rem 1rem .25rem 0; }
+.pie td {
+  text-align: left;
+  padding: 0.25rem 1rem 0.25rem 0;
+}
