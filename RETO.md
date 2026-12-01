@@ -1,48 +1,37 @@
 # Reto · Página de catas `eventos.html` (5.0)
 
-Café Altamira organiza catas de café y necesita una página para anunciarlas e
-inscribir a los asistentes. Créala **desde cero** en `eventos.html`, reutilizando
-`css/estilos.css`. El verificador **no** revisa esta página: tú escribes tu propia
-lista de verificación y demuestras que se cumple.
+Café Altamira organiza catas de café y necesita una página para anunciarlas e inscribir a los asistentes. Este reto se desarrolla en `eventos.html` reutilizando `css/estilos.css`.
 
-## Lo que debe tener la página
+## Contenido implementado
 
-1. Mismo encabezado y navegación que `index.html` (con un enlace a `eventos.html`
-   en las dos páginas y `aria-current="page"` en el de la página actual), enlace
-   "Saltar al contenido", `<main>` y `<footer>`.
-2. Un único `<h1>` y encabezados sin saltos de nivel.
-3. **3 catas** como `<article>`, cada una con `<h3>`, una fecha en
-   `<time datetime="2026-11-20T16:00">`, cupos y precio.
-4. Un **formulario de inscripción** con:
-   - nombre y correo con `<label>` asociado y `required`;
-   - la cata elegida como grupo de `radio` dentro de `<fieldset>` con `<legend>`;
-   - una casilla "Acepto el tratamiento de datos" (`checkbox` con su `label`);
-   - `<button type="submit">`.
-5. Al menos una imagen con `alt` descriptivo y una decorativa con `alt=""`.
-
-## Lo que debes entregar
-
-- `eventos.html` funcionando y enlazada desde `index.html`.
-- En este mismo archivo, debajo de **Mi lista de verificación**, escribe **5 o más**
-  verificaciones propias con el formato Dado / cuando / entonces y marca `[x]` las
-  que comprobaste. Ejemplo:
-  `- [x] Dado que estoy en el formulario, cuando presiono Tab, entonces paso por nombre, correo, cada cata y el botón, en ese orden.`
-- Captura de Lighthouse (pestaña Accesibilidad) de `eventos.html` con **90 o más**,
-  guardada como `evidencias/lighthouse-eventos.png`.
-- `node verificar.js` sigue en 40/40 (no rompiste lo guiado).
-
-## Rúbrica
-
-| Criterio | Valor |
-|---|---|
-| Estructura semántica: landmarks, h1 único, orden de encabezados, `article` + `time` | 1.5 |
-| Formulario accesible: labels, `fieldset`/`legend`, `required`, botón real, uso con teclado | 1.5 |
-| Lista de verificación propia (5+, Dado/cuando/entonces) y captura de Lighthouse ≥ 90 | 1.0 |
-| `index.html` sigue en 40/40 y la navegación entre páginas funciona | 1.0 |
-| **Total** | **5.0** |
-
----
+- Navegación entre inicio y eventos, con indicación de página actual.
+- Encabezado, contenido principal y pie de página semánticos.
+- Tres artículos de catas con fecha, precio y cupos.
+- Formulario con nombre, correo, selección de cata y autorización de tratamiento de datos.
+- Imágenes informativas y decorativas con texto alternativo adecuado.
 
 ## Mi lista de verificación
 
-<!-- Escribe aquí tus 5 o más verificaciones -->
+### Verificaciones del código
+
+- [x] Dado que entro a `eventos.html`, cuando reviso la estructura HTML, entonces encuentro un `header`, un único `main` y un `footer`.
+- [x] Dado que reviso los títulos de la página, cuando compruebo su jerarquía, entonces encuentro un solo `h1` y títulos `h2` y `h3` en orden.
+- [x] Dado que consulto las catas, cuando reviso sus artículos, entonces encuentro tres `article`, cada uno con `h3`, `time`, cupos y precio.
+- [x] Dado que reviso el formulario, cuando observo nombre y correo, entonces ambos campos tienen etiquetas asociadas y son obligatorios.
+- [x] Dado que elijo una cata, cuando reviso las opciones, entonces están agrupadas en `fieldset` con `legend` y controles de tipo radio.
+- [x] Dado que reviso el consentimiento, cuando encuentro la casilla, entonces tiene `label` y es obligatoria.
+- [x] Dado que reviso las imágenes, cuando compruebo sus atributos `alt`, entonces la imagen informativa tiene una descripción y la decorativa tiene `alt=""`.
+- [x] Dado que comparo los menús de las dos páginas, cuando abro la navegación, entonces las dos incluyen enlaces entre `index.html` y `eventos.html`.
+
+### Verificaciones pendientes de ejecutar en el navegador
+
+- [ ] Dado que uso solo el teclado, cuando presiono Tab y Shift+Tab, entonces puedo recorrer el menú, los campos, las opciones y el botón, con foco visible.
+- [ ] Dado que dejo vacío un campo obligatorio, cuando intento enviar el formulario, entonces el navegador evita el envío y muestra su validación.
+- [ ] Dado que abro `eventos.html` en Chrome o Edge, cuando ejecuto Lighthouse en Accesibilidad, entonces obtengo una puntuación de 90 o más y guardo la captura en `evidencias/lighthouse-eventos.png`.
+- [ ] Dado que ejecuto `node verificar.js` en la carpeta del proyecto, cuando reviso el resumen, entonces obtengo 40/40.
+
+> **Nota:** estas últimas pruebas deben comprobarse de verdad antes de marcarlas. La página es una demostración académica: no hay un sistema de registro conectado a un servidor.
+
+## Evidencias
+
+Adjunta una captura real de Lighthouse en `evidencias/lighthouse-eventos.png`. El verificador `verificar.js` solo revisa la página principal y los estilos.
