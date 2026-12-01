@@ -7,10 +7,6 @@
     <link rel="stylesheet" href="css/estilos.css" />
   </head>
   <body>
-    <!-- ============================================================
-       TODO G1 (parte 1): el PRIMER elemento del body debe ser un enlace
-       "Saltar al contenido" con class="saltar" que lleve a #contenido.
-       ============================================================ -->
     <a class="saltar" href="#contenido">Saltar al contenido</a>
     <!-- ============================================================
        EJEMPLO RESUELTO 1 · Encabezado y navegación
@@ -29,15 +25,12 @@
           <li><a href="#cafes">Cafés</a></li>
           <li><a href="#historia">Historia</a></li>
           <li><a href="#suscripcion">Suscripción</a></li>
+          <li><a href="eventos.html">Catas y eventos</a></li>
         </ul>
       </nav>
     </header>
 
-    <!-- TODO G1 (parte 2): este div es el contenido principal.
-       Conviértelo en <main id="contenido"> (y cierra con </main>). -->
     <main id="contenido">
-      <!-- TODO G1 (parte 3): el título de la portada es un div con letra grande.
-         Debe ser el ÚNICO <h1> de la página. -->
       <div class="hero">
         <h1 class="titulo-grande">Café Altamira</h1>
         <p>
@@ -45,37 +38,31 @@
           Risaralda.
         </p>
         <a class="boton" href="#cafes">Ver nuestros cafés</a>
-      </main>
+      </div>
 
-      <!-- ============================================================
-         TODO G2 · Catálogo
-         - El contenedor debe ser <section id="cafes"> con un <h2>.
-         - Cada producto debe ser un <article> con el nombre en <h3>.
-         - Cada imagen necesita un alt que describa el producto (no el nombre del archivo).
-         ============================================================ -->
-      <div class="seccion" id="cafes">
-        <div class="subtitulo">Nuestros cafés</div>
+      <section class="seccion" id="cafes" aria-labelledby="cafes-titulo">
+        <h2 id="cafes-titulo">Nuestros cafés</h2>
         <div class="productos">
-          <div class="producto">
-            <img src="img/cafe-clasico.svg" width="300" height="220" />
-            <div class="nombre">Altamira Clásico</div>
+          <article class="producto">
+            <img src="img/cafe-clasico.svg" width="300" height="220" alt="Bolsa de café Altamira Clásico de 500 gramos" />
+            <h3>Altamira Clásico</h3>
             <p>Origen: Santuario, Risaralda · Notas: chocolate y panela.</p>
             <p class="precio">$32.000 · 500 g</p>
-          </div>
-          <div class="producto">
-            <img src="img/cafe-geisha.svg" width="300" height="220" />
-            <div class="nombre">Geisha de Altura</div>
+          </article>
+          <article class="producto">
+            <img src="img/cafe-geisha.svg" width="300" height="220" alt="Bolsa de café Geisha de Altura de 250 gramos" />
+            <h3>Geisha de Altura</h3>
             <p>Origen: Apía, Risaralda · Notas: jazmín y durazno.</p>
             <p class="precio">$58.000 · 250 g</p>
-          </div>
-          <div class="producto">
-            <img src="img/cafe-honey.svg" width="300" height="220" />
-            <div class="nombre">Honey La Esmeralda</div>
+          </article>
+          <article class="producto">
+            <img src="img/cafe-honey.svg" width="300" height="220" alt="Bolsa de café Honey La Esmeralda de 500 gramos" />
+            <h3>Honey La Esmeralda</h3>
             <p>Origen: Belén de Umbría · Notas: miel y frutos rojos.</p>
             <p class="precio">$41.000 · 500 g</p>
-          </div>
+          </article>
         </div>
-      </div>
+      </section>
 
       <!-- ============================================================
          EJEMPLO RESUELTO 2 · Sección con figura
@@ -104,39 +91,38 @@
         </p>
       </section>
 
-      <!-- ============================================================
-         TODO G3 · Suscripción
-         - Usa <section id="suscripcion"> con un <h2> y un <form> real.
-         - El campo de correo necesita: <label for="...">, type="email", id y required.
-         - El "botón" es un div con onclick: cámbialo por <button type="submit">.
-         ============================================================ -->
-      <div class="seccion" id="suscripcion">
-        <div class="subtitulo">Recibe nuestras novedades</div>
-        <div class="formulario">
-          <input type="text" placeholder="Tu correo" />
-          <div class="boton" onclick="alert('¡Gracias!')">Suscribirme</div>
-        </div>
-      </div>
-    </div>
+      <section class="seccion" id="suscripcion" aria-labelledby="suscripcion-titulo">
+        <h2 id="suscripcion-titulo">Recibe nuestras novedades</h2>
+        <form class="formulario" action="#" method="get">
+          <div>
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" autocomplete="email" placeholder="Tu correo" required />
+          </div>
+          <button class="boton" type="submit">Suscribirme</button>
+        </form>
+      </section>
+    </main>
 
-    <!-- ============================================================
-       TODO G4 · Pie de página
-       - El contenedor debe ser <footer>.
-       - La dirección y el teléfono van dentro de <address>.
-       - El horario es una tabla de datos: <table> con <caption>,
-         y celdas de encabezado <th scope="col"> / <th scope="row">.
-       ============================================================ -->
-    <div class="pie">
+    <footer class="pie">
       <div>
-        <div class="pie-titulo">Visítanos</div>
-        <div>Carrera 7 # 12-45, Santuario, Risaralda</div>
-        <div>Tel. 606 368 0000</div>
+        <h2>Visítanos</h2>
+        <address>
+          Carrera 7 # 12-45, Santuario, Risaralda<br />
+          Tel. <a href="tel:+576063680000">606 368 0000</a>
+        </address>
       </div>
       <div>
-        <div class="pie-titulo">Horario</div>
-        <div>Lunes a viernes: 8:00 a. m. – 6:00 p. m.</div>
-        <div>Sábados: 9:00 a. m. – 2:00 p. m.</div>
+        <table>
+          <caption>Horario de atención</caption>
+          <thead>
+            <tr><th scope="col">Días</th><th scope="col">Horario</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Lunes a viernes</th><td>8:00 a. m. – 6:00 p. m.</td></tr>
+            <tr><th scope="row">Sábados</th><td>9:00 a. m. – 2:00 p. m.</td></tr>
+          </tbody>
+        </table>
       </div>
-    </div>
+    </footer>
   </body>
 </html>
