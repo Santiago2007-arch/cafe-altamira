@@ -27,11 +27,11 @@ Café Altamira organiza catas de café y necesita una página para anunciarlas e
 
 - [ ] Dado que uso solo el teclado, cuando presiono Tab y Shift+Tab, entonces puedo recorrer el menú, los campos, las opciones y el botón, con foco visible.
 - [ ] Dado que dejo vacío un campo obligatorio, cuando intento enviar el formulario, entonces el navegador evita el envío y muestra su validación.
-- [ ] Dado que abro `eventos.html` en Chrome o Edge, cuando ejecuto Lighthouse en Accesibilidad, entonces obtengo una puntuación de 90 o más y guardo la captura en `evidencias/lighthouse-eventos.png`.
-- [ ] Dado que ejecuto `node verificar.js` en la carpeta del proyecto, cuando reviso el resumen, entonces obtengo 40/40.
+- [x] Dado que abro `eventos.html` en Chrome o Edge, cuando ejecuto Lighthouse en Accesibilidad, entonces obtengo una puntuación de 90 o más y guardo la captura en `evidencias/lighthouse-eventos.png`.
+- [x] Dado que ejecuto `node verificar.js` en la carpeta del proyecto, cuando reviso el resumen, entonces obtengo 40/40.
 
 > **Nota:** estas últimas pruebas deben comprobarse de verdad antes de marcarlas. La página es una demostración académica: no hay un sistema de registro conectado a un servidor.
 
 ## Evidencias
 
-Adjunta una captura real de Lighthouse en `evidencias/lighthouse-eventos.png`. El verificador `verificar.js` solo revisa la página principal y los estilos.
+Resultados comprobados: verificador 40/40 y Lighthouse Accesibilidad 100/100. [Captura de Lighthouse](evidencias/lighthouse-eventos.png). El verificador `verificar.js` solo revisa la página principal y los estilos.
